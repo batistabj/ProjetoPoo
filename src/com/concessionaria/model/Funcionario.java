@@ -1,0 +1,26 @@
+package com.concessionaria.model;
+
+public class Funcionario extends Pessoa {
+    private String matricula;
+    private String cargo;
+    private double salario;
+
+    public Funcionario(String nome, String cpf, String telefone, int idade, String matricula, String cargo, double salario){
+        super(nome, cpf, telefone, idade);
+        this.matricula = matricula;
+        this.cargo = cargo;
+        this.salario = salario;
+    }
+
+    public String getMatricula() {
+        return matricula;
+    }
+
+    public String getCargo() {
+        return cargo;
+    }
+
+    public double getSalario() {
+        return salario;
+    }
+}
