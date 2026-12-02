@@ -26,7 +26,7 @@ public class TelaPrincipal extends Application {
         mostrarDashboard();
 
         Scene cena = new Scene(raiz, 1200, 750);
-
+        //linkando o css para definir estilo
         cena.getStylesheets().add(
                 getClass().getResource("/estilo.css")
                         .toExternalForm()
