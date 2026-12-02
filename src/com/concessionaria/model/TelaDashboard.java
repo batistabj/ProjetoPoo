@@ -1,3 +1,5 @@
+package com.concessionaria.model;
+import com.concessionaria.veiculo.Veiculo;
 //imports interface
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
@@ -65,7 +67,7 @@ public class TelaDashboard extends VBox {
                 titulo, subtitulo, linha1, linha2
         );
     }
-//definindo o objeto card
+    //definindo o objeto card
     private VBox criarCard(String texto, String valor) {
 
         Label nome = new Label(texto);

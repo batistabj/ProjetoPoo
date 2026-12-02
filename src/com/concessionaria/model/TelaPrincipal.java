@@ -1,3 +1,4 @@
+package com.concessionaria.model;
 //imports interface
 import javafx.application.Application;
 import javafx.stage.Stage;
@@ -65,28 +66,28 @@ public class TelaPrincipal extends Application {
         inicio.setOnAction(e -> mostrarDashboard());
 
         estoque.setOnAction(e ->
-                mostrarPagina("Estoque de veículos"));
+                mostrarTela(new TelaEstoque(concessionaria)));
 
         carro.setOnAction(e ->
-                mostrarPagina("Cadastrar carro"));
+                mostrarTela(new TelaCadastroVeiculo(concessionaria, true)));
 
         moto.setOnAction(e ->
-                mostrarPagina("Cadastrar moto"));
+                mostrarTela(new TelaCadastroVeiculo(concessionaria, false)));
 
         cliente.setOnAction(e ->
-                mostrarPagina("Cadastrar cliente"));
+                mostrarTela(new TelaCadastroCliente(concessionaria)));
 
         vendedor.setOnAction(e ->
-                mostrarPagina("Cadastrar vendedor"));
+                mostrarTela(new TelaCadastroVendedor(concessionaria)));
 
         venda.setOnAction(e ->
-                mostrarPagina("Realizar venda"));
+                mostrarTela(new TelaVenda(concessionaria)));
 
         historico.setOnAction(e ->
-                mostrarPagina("Histórico de vendas"));
+                mostrarTela(new TelaHistorico(concessionaria)));
 
         relatorio.setOnAction(e ->
-                mostrarPagina("Relatórios"));
+                RelatorioSwing.abrir(concessionaria));
 
         menu.getChildren().addAll(
                 logo, inicio, estoque, carro, moto,
@@ -106,18 +107,11 @@ public class TelaPrincipal extends Application {
 
         return botao;
     }
-//mostrar a pagina
-    private void mostrarPagina(String texto) {
-
-        Label titulo = new Label(texto);
-
-        titulo.getStyleClass().add("titulo");
-
-        VBox painel = new VBox(20, titulo);
-
-        painel.setPadding(new Insets(30));
-
-        raiz.setCenter(painel);
+    //mostrar a pagina
+    private void mostrarTela(VBox painel) {
+        javafx.scene.control.ScrollPane scroll = new javafx.scene.control.ScrollPane(painel);
+        scroll.setFitToWidth(true); scroll.setFitToHeight(true);
+        raiz.setCenter(scroll);
     }
     //mostrar o painel de controle
     private void mostrarDashboard() {

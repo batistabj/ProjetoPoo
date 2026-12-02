@@ -89,3 +89,10 @@
     -fx-text-fill: white;
     -fx-background-color: #1B2636;
 }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: #101722; }
+.table-view { -fx-background-color: #1B2636; -fx-border-color: #2C394C; }
+.table-view .column-header, .table-view .filler { -fx-background-color: #253E60; }
+.table-row-cell { -fx-background-color: #1B2636; -fx-border-color: #2C394C; }
+.table-row-cell:odd { -fx-background-color: #202D40; }
+.table-row-cell:selected { -fx-background-color: #345C8D; }
+.table-cell { -fx-text-fill: #E9EEF6; -fx-padding: 10px; }
