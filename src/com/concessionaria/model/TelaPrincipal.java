@@ -11,8 +11,7 @@ import javafx.geometry.Insets;
 
 public class TelaPrincipal extends Application {
 
-    private Concessionaria concessionaria =
-            new Concessionaria("POO Veículos");
+    private Concessionaria concessionaria;
 
     private BorderPane raiz = new BorderPane();
 
@@ -20,6 +19,13 @@ public class TelaPrincipal extends Application {
     @Override
     public void start(Stage janela) {
 
+        try {
+            concessionaria = new Concessionaria("POO Veículos");
+        } catch (IllegalArgumentException ex) {
+            Componentes.erro(ex);
+            javafx.application.Platform.exit();
+            return;
+        }
         VBox menu = criarMenu();
 
         raiz.setLeft(menu);
@@ -33,7 +39,7 @@ public class TelaPrincipal extends Application {
                         .toExternalForm()
         );
         //definições da janela
-        janela.setTitle("POO Veículos");
+        janela.setTitle("Sistema de concessionaria");
         janela.setMinWidth(900);
         janela.setMinHeight(600);
         janela.setScene(cena);
@@ -49,7 +55,7 @@ public class TelaPrincipal extends Application {
         menu.setPrefWidth(230);
         menu.getStyleClass().add("menu-lateral");
 
-        Label logo = new Label("POO AUTO");
+        Label logo = new Label("Concessionaria");
         logo.getStyleClass().add("logo");
         //botões da tela principal
         Button inicio = criarBotao("Visão geral");

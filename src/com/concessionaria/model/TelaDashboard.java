@@ -46,7 +46,7 @@ public class TelaDashboard extends VBox {
         titulo.getStyleClass().add("titulo");
 
         Label subtitulo = new Label(
-                "Gerencie sua concessionária"
+                "Gerencie sua concessionária • Banco SQLite local"
         );
 
         HBox linha1 = new HBox(20);

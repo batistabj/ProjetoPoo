@@ -23,4 +23,6 @@ public class Funcionario extends Pessoa {
     public double getSalario() {
         return salario;
     }
+    public void setMatricula(String matricula) { this.matricula = matricula; }
+    public void setSalario(double salario) { this.salario = salario; }
 }

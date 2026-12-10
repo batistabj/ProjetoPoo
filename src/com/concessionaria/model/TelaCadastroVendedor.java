@@ -43,6 +43,17 @@ public class TelaCadastroVendedor extends VBox {
                 aviso("Cadastro realizado com sucesso!");
             } catch(IllegalArgumentException ex) { erro(ex); }
         });
-        getChildren().addAll(g,salvar,t);
+        Button editar = botao("Editar selecionado"), excluir = botao("Excluir selecionado");
+        editar.disableProperty().bind(t.getSelectionModel().selectedItemProperty().isNull());
+        excluir.disableProperty().bind(t.getSelectionModel().selectedItemProperty().isNull());
+        editar.setOnAction(e -> TelaEdicao.pessoa(concessionaria,t.getSelectionModel().getSelectedItem(),t::refresh));
+        excluir.setOnAction(e -> {
+            Vendedor p = t.getSelectionModel().getSelectedItem();
+            if (p != null && confirmar("Excluir " + p.getNome() + "?")) {
+                try { concessionaria.excluirPessoa(p); t.getItems().remove(p); aviso("Cadastro excluído!"); }
+                catch (IllegalArgumentException ex) { erro(ex); }
+            }
+        });
+        getChildren().addAll(g,salvar,t,new HBox(12,editar,excluir));
     }
 }

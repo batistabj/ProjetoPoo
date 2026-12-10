@@ -106,4 +106,9 @@ public class Componentes {
 
         return t;
     }
+    public static boolean confirmar(String msg) {
+        Alert a = new Alert(Alert.AlertType.CONFIRMATION, msg, ButtonType.YES, ButtonType.NO);
+        a.setTitle("Confirmar exclusão");
+        return a.showAndWait().orElse(ButtonType.NO) == ButtonType.YES;
+    }
 }

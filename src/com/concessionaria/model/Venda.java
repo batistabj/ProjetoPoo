@@ -11,11 +11,16 @@ public class Venda {
     private double valorFinal;
 
     public Venda(Veiculo veiculo, Cliente cliente, Vendedor vendedor) {
+        this(veiculo, cliente, vendedor, LocalDate.now(), veiculo.getPreco());
+    }
+
+    // Também usado para recuperar uma venda já gravada, mantendo data e valor originais.
+    public Venda(Veiculo veiculo, Cliente cliente, Vendedor vendedor, LocalDate data, double valor) {
         this.veiculo = veiculo;
         this.cliente = cliente;
         this.vendedor = vendedor;
-        this.dataVenda = LocalDate.now();
-        this.valorFinal = veiculo.getPreco();
+        this.dataVenda = data;
+        this.valorFinal = valor;
 
         veiculo.setVendido(true);
         vendedor.registrarVendas();

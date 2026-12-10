@@ -20,6 +20,7 @@ public class TelaEstoque extends VBox {
         filtro.setValue("Todos");
 
         TableView<Veiculo> t = tabela();
+        coluna(t,"Chassi",Veiculo::getChassi);
         coluna(t,"Tipo",v -> v instanceof Carro ? "Carro" : "Moto");
         coluna(t,"Marca",Veiculo::getMarca);
         coluna(t,"Modelo",Veiculo::getModelo);
@@ -37,6 +38,19 @@ public class TelaEstoque extends VBox {
         filtro.setOnAction(e -> atualizar.run()); atualizar.run();
         HBox barra = new HBox(12,busca,filtro);
         HBox.setHgrow(busca,Priority.ALWAYS);
-        getChildren().addAll(barra,t);
+        Button editar = botao("Editar selecionado"), excluir = botao("Excluir selecionado");
+        editar.disableProperty().bind(t.getSelectionModel().selectedItemProperty().isNull());
+        excluir.disableProperty().bind(t.getSelectionModel().selectedItemProperty().isNull());
+        editar.setOnAction(e -> TelaEdicao.veiculo(concessionaria,t.getSelectionModel().getSelectedItem(),atualizar));
+        excluir.setOnAction(e -> {
+            Veiculo v = t.getSelectionModel().getSelectedItem();
+            if (v == null) return;
+            if (v.isVendido()) { erro(new IllegalArgumentException("Veículo vendido não pode ser excluído.")); return; }
+            if (confirmar("Excluir " + v.getMarca() + " " + v.getModelo() + "?")) {
+                try { concessionaria.excluirVeiculo(v); atualizar.run(); aviso("Veículo excluído!"); }
+                catch (IllegalArgumentException ex) { erro(ex); }
+            }
+        });
+        getChildren().addAll(barra,t,new HBox(12,editar,excluir));
     }
 }

@@ -46,6 +46,7 @@ public class TelaVenda extends VBox {
 
             if(dialogo.showAndWait().orElse(ButtonType.NO)!=ButtonType.YES) return;
 
+            try {
             if(concessionaria.fazerVenda(v,c,vendedor))
             { veiculos.getSelectionModel().clearSelection();
                 veiculos.getItems().remove(v);
@@ -53,6 +54,7 @@ public class TelaVenda extends VBox {
                 aviso("Venda realizada com sucesso!"); }
 
             else aviso("Veículo já vendido.");
+            } catch(IllegalArgumentException ex) { erro(ex); }
         }); getChildren().addAll(g,valor,confirmar);
     }
     private <T> ComboBox<T> escolha(Function<T,String> descricao) {
